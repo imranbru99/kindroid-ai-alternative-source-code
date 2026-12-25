@@ -1,0 +1,4 @@
+{{define "page"}}{{template "apptop" .}}{{template "casthead" .}}<form method="get" class="row cmpf"><label for="va">From version</label><select name="a" id="va" data-submit>{{range .All}}<option{{if eq . $.A}} selected{{end}}>{{.}}</option>{{end}}</select><label for="vb">to version</label><select name="b" id="vb" data-submit>{{range .All}}<option{{if eq . $.Z}} selected{{end}}>{{.}}</option>{{end}}</select></form>{{with .Note}}<p class="lead">{{.}}</p>{{end}}
+{{range .Changes}}<section class="chg"><h3>{{.Label}}</h3><div class="grid2"><p class="pre was" dir="auto">{{with .Old}}{{.}}{{else}}Empty{{end}}</p><p class="pre is" dir="auto">{{with .New}}{{.}}{{else}}Empty{{end}}</p></div></section>{{else}}<p class="empty">These two are the same.</p>{{end}}
+{{if and .Write (ne .Z (.Ch.I "n"))}}<form method="post" action="/app/cast/{{.Ch.id}}/versions/{{.Z}}/restore"><button class="btn ghost">Bring version {{.Z}} back</button></form>{{end}}
+{{template "append" .}}{{end}}
